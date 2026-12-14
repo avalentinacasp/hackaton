@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h1>Registrar organización</h1><p class="muted">Completa los datos básicos y el contacto principal.</p>
+<form method="post" class="form"><label>Nombre de organización *<input name="nombre" required></label><div class="grid">
+<label>Clasificación *<select name="clasificacion_id" required><option value="">Selecciona</option>{% for c in clasificaciones %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}</select></label>
+<label>Sector *<select name="sector_id" required><option value="">Selecciona</option>{% for s in sectores %}<option value="{{ s.id }}">{{ s.nombre }}</option>{% endfor %}</select></label>
+<label>Ámbito<select name="ambito"><option value="nacional">Nacional</option><option value="internacional">Internacional</option></select></label><label>País *<input name="pais" value="Colombia" required></label><label>Ciudad<input name="ciudad"></label></div>
+<h2>Contacto principal</h2><div class="grid"><label>Nombre<input name="contacto"></label><label>Cargo<input name="cargo"></label><label>Correo<input type="email" name="email"></label><label>Teléfono<input name="telefono"></label></div>
+<p class="muted">Es obligatorio indicar correo o teléfono.</p><button class="btn">Guardar</button> <a href="/organizaciones">Cancelar</a></form>{% endblock %}

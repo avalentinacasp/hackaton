@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Reportes</h1><p class="muted">Filtra por sector, país, estado y periodo.</p>
+<form class="filters" method="get"><select name="sector"><option value="">Todos los sectores</option>{% for s in sectores %}<option value="{{ s.id }}" {% if f.sector|string==s.id|string %}selected{% endif %}>{{ s.nombre }}</option>{% endfor %}</select>
+<input name="pais" placeholder="País" value="{{ f.pais }}"><select name="estado"><option value="">Todos los estados</option>{% for e in estados %}<option value="{{ e.id }}" {% if f.estado|string==e.id|string %}selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select>
+<label>Desde<input type="date" name="desde" value="{{ f.desde }}"></label><label>Hasta<input type="date" name="hasta" value="{{ f.hasta }}"></label><button class="btn">Filtrar</button>
+<a class="btn secondary" href="{{ url_for('reporte_csv', **f) }}">Descargar CSV</a></form><p>{{ filas|length }} registros encontrados.</p>
+<table><tr><th>Organización</th><th>Sector</th><th>País</th><th>Estado</th><th>Fecha</th></tr>{% for r in filas %}<tr><td>{{ r.nombre }}</td><td>{{ r.sector }}</td><td>{{ r.pais }}</td><td>{{ r.estado }}</td><td>{{ r.fecha_registro }}</td></tr>{% else %}<tr><td colspan="5">Sin resultados.</td></tr>{% endfor %}</table>{% endblock %}

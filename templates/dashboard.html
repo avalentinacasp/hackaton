@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Panel principal</h1><p class="muted">Resumen de la gestión de organizaciones.</p>
+<div class="cards"><div class="card">Organizaciones<strong>{{ datos.total }}</strong></div><div class="card">Identificadas<strong>{{ datos.identificadas }}</strong></div><div class="card">Contactadas<strong>{{ datos.contactadas }}</strong></div><div class="card">Vinculadas<strong>{{ datos.vinculadas }}</strong></div><div class="card">Seguimientos vencidos<strong>{{ datos.vencidos }}</strong></div></div>
+<div class="heading"><h2>Organizaciones recientes</h2><a class="btn" href="/organizaciones/nueva">Registrar organización</a></div>
+<table><tr><th>Organización</th><th>Sector</th><th>Estado</th><th></th></tr>{% for o in recientes %}<tr><td>{{ o.nombre }}</td><td>{{ o.sector }}</td><td>{{ o.estado }}</td><td><a href="/organizaciones/{{ o.id }}">Ver</a></td></tr>{% else %}<tr><td colspan="4">No hay registros.</td></tr>{% endfor %}</table>{% endblock %}

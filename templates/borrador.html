@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h1>Borrador de acercamiento</h1><p class="muted">El sistema guarda el texto, no envía mensajes automáticamente.</p><form method="post" class="form">
+<label>Mesa sectorial<select name="mesa_id" required><option value="">Selecciona</option>{% for m in mesas %}<option value="{{ m.id }}">{{ m.nombre }}</option>{% endfor %}</select></label>
+<label>Texto<textarea name="texto" rows="7" required>Buen día. Nos comunicamos con {{ org.nombre }} para presentar la posibilidad de participar en los procesos de una Mesa Sectorial. Quedamos atentos a sus comentarios.</textarea></label><button class="btn">Guardar borrador</button></form>{% endblock %}

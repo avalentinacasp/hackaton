@@ -1,0 +1,5 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Mesas Sectoriales{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='css/estilos.css') }}"></head>
+<body><header><a class="marca" href="/">Mesas Sectoriales</a><nav><a href="/">Inicio</a><a href="/organizaciones">Organizaciones</a><a href="/seguimientos">Seguimientos</a><a href="/reportes">Reportes</a></nav></header>
+<main>{% with ms=get_flashed_messages(with_categories=true) %}{% for tipo,m in ms %}<div class="alerta {{ tipo }}">{{ m }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>Reto B · Sistema de Gestión de Vinculación de Organizaciones</footer></body></html>

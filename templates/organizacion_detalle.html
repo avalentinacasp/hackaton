@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}<a href="/organizaciones">← Volver</a><div class="heading"><div><h1>{{ org.nombre }}</h1><p class="muted">{{ org.clasificacion }} · {{ org.sector }} · {{ org.pais }} {{ org.ciudad or "" }}</p></div><span class="pill">{{ org.estado }}</span></div>
+<section class="panel"><h2>Actualizar estado</h2><form method="post" action="/organizaciones/{{ org.id }}/estado" class="inline"><select name="estado_id">{% for e in estados %}<option value="{{ e.id }}" {% if e.nombre==org.estado %}selected{% endif %}>{{ e.nombre }}</option>{% endfor %}</select><button class="btn">Actualizar</button></form></section>
+<div class="actions"><a class="btn" href="/organizaciones/{{ org.id }}/gestion">Registrar gestión</a><a class="btn secondary" href="/organizaciones/{{ org.id }}/seguimiento">Programar seguimiento</a><a class="btn secondary" href="/organizaciones/{{ org.id }}/borrador">Crear borrador</a></div>
+
+<section class="panel"><h2>Mesas sectoriales y pertinencia</h2>
+{% for m in mesas_asignadas %}<p>{{ m.mesa }} · Pertinencia: {{ m.pertinencia }}/5</p>{% else %}<p>No hay mesas asignadas.</p>{% endfor %}
+<form method="post" action="/organizaciones/{{ org.id }}/mesa" class="grid">
+<label>Mesa sectorial<select name="mesa_id" required><option value="">Selecciona</option>{% for m in mesas %}<option value="{{ m.id }}">{{ m.nombre }}</option>{% endfor %}</select></label>
+<label>Pertinencia (1 a 5)<select name="pertinencia" required><option value="">Selecciona</option>{% for n in range(1,6) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}</select></label>
+<button class="btn">Guardar mesa</button></form></section>
+<section class="panel"><h2>Contactos</h2>{% for c in contactos %}<p><b>{{ c.nombre }}</b> · {{ c.cargo or "" }}<br>{{ c.email or "" }} {{ c.telefono or "" }}</p>{% else %}<p>Sin contactos.</p>{% endfor %}
+<h3>Agregar contacto</h3><form method="post" action="/organizaciones/{{ org.id }}/contacto" class="grid"><label>Nombre *<input name="nombre" required></label><label>Cargo<input name="cargo"></label><label>Correo<input name="email"></label><label>Teléfono<input name="telefono"></label><button class="btn">Agregar</button></form></section>
+<section class="panel"><h2>Historial de gestiones</h2>{% for g in gestiones %}<article><b>{{ g.tipo }} · {{ g.medio }}</b><small>{{ g.fecha }} · {{ g.responsable }}</small><p>{{ g.observacion }}</p></article>{% else %}<p>Sin gestiones registradas.</p>{% endfor %}</section>
+<section class="panel"><h2>Seguimientos</h2>{% for s in seguimientos %}<p>{{ s.fecha_programada }} · {% if s.realizado %}Realizado: {{ s.resultado }}{% else %}Pendiente{% endif %}</p>{% else %}<p>Sin seguimientos.</p>{% endfor %}</section>
+<section class="panel"><h2>Historial de cambios</h2>{% for h in historial %}<p>{{ h.fecha }} · {{ h.campo }}: {{ h.valor_anterior }} → {{ h.valor_nuevo }}</p>{% else %}<p>Sin cambios de estado o clasificación.</p>{% endfor %}</section>{% endblock %}

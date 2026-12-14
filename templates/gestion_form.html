@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Registrar gestión</h1><p class="muted">{{ org.nombre }}</p><form method="post" class="form">
+<label>Contacto<select name="contacto_id"><option value="">Sin contacto específico</option>{% for c in contactos %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}</select></label>
+<div class="grid"><label>Tipo<select name="tipo"><option value="acercamiento">Acercamiento</option><option value="respuesta">Respuesta</option><option value="seguimiento">Seguimiento</option></select></label><label>Medio<select name="medio"><option value="correo">Correo</option><option value="telefono">Teléfono</option><option value="reunion">Reunión</option><option value="whatsapp">WhatsApp</option><option value="otro">Otro</option></select></label></div>
+<label>Observación<textarea name="observacion" rows="5" required></textarea></label><button class="btn">Guardar gestión</button></form>{% endblock %}
